@@ -38,6 +38,7 @@
   function closeMenu() {
     if (!navMenu) return;
     navMenu.classList.remove("is-open");
+    document.body.classList.remove("nav-open");
     if (navToggle) {
       navToggle.classList.remove("is-open");
       navToggle.setAttribute("aria-expanded", "false");
@@ -47,6 +48,7 @@
   if (navToggle && navMenu) {
     navToggle.addEventListener("click", function () {
       var open = navMenu.classList.toggle("is-open");
+      document.body.classList.toggle("nav-open", open);
       navToggle.classList.toggle("is-open", open);
       navToggle.setAttribute("aria-expanded", String(open));
     });
