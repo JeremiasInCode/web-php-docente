@@ -32,6 +32,9 @@ web-php-docente/
 ├── assets/
 │   ├── favicon.svg
 │   └── pdf/          # capturas extraídas del PDF (WebP)
+├── .github/
+│   └── workflows/
+│       └── deploy-pages.yml
 ├── .nojekyll
 └── README.md
 ```
@@ -63,8 +66,8 @@ git push -u origin main
 ```
 
 3. En GitHub, entrá a **Settings → Pages**.
-4. En *Build and deployment*, elegí **Deploy from a branch**.
-5. Seleccioná la rama **main** y la carpeta **/ (root)**. Guardá.
+4. En *Build and deployment*, elegí **Source → GitHub Actions**.
+5. Hacé push a `main`: el workflow incluido (`.github/workflows/deploy-pages.yml`) publica el sitio automáticamente.
 
 En uno o dos minutos el sitio queda publicado en:
 
