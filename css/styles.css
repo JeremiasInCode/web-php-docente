@@ -1117,6 +1117,7 @@ ul, ol { list-style: none; }
 
 .step__shot {
   margin: .85rem 0 0;
+  width: fit-content;
   max-width: 720px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border);
@@ -1126,13 +1127,15 @@ ul, ol { list-style: none; }
 }
 .step__shot img {
   display: block;
-  width: 100%;
+  width: auto;
+  max-width: 100%;
   height: auto;
   cursor: zoom-in;
   transition: transform .45s var(--ease);
 }
 .step__shot:hover img { transform: scale(1.015); }
-.step__shot--sm { max-width: 320px; }
+.step__shot--sm { width: 220px; max-width: 100%; }
+.step__shot--sm img { width: 100%; }
 .step__shot--result {
   margin-top: 1.4rem;
   max-width: none;
@@ -1616,8 +1619,8 @@ td { color: var(--text-soft); }
 }
 .lightbox[hidden] { display: none; }
 .lightbox img {
-  max-width: min(1100px, 94vw);
-  max-height: 88vh;
+  max-width: min(1360px, 94vw);
+  max-height: 90vh;
   width: auto;
   height: auto;
   border-radius: 12px;
