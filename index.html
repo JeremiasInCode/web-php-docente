@@ -4,14 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Introducción a PHP · Conceptos y configuración del entorno</title>
-  <meta name="description" content="Recurso web educativo sobre PHP: qué es, cómo funciona, características, requisitos e instalación paso a paso de VS Code, XAMPP y MySQL Workbench. Material del Prof. Jeremías Erba.">
+  <meta name="description" content="Recurso web educativo sobre PHP: qué es, cómo funciona, características, requisitos e instalación paso a paso de VS Code y XAMPP. Material del Prof. Jeremías Erba.">
   <meta name="author" content="Prof. Jeremías Erba">
   <meta name="theme-color" content="#070b14">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="Introducción a PHP · Conceptos y configuración del entorno">
-  <meta property="og:description" content="Aprende qué es PHP y cómo preparar tu entorno de desarrollo con VS Code, XAMPP y MySQL Workbench, paso a paso.">
+  <meta property="og:description" content="Aprende qué es PHP y cómo preparar tu entorno de desarrollo con VS Code y XAMPP, paso a paso.">
   <meta property="og:locale" content="es_UY">
 
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
@@ -57,7 +57,6 @@
         <li><a href="#instalacion">Instalación</a></li>
         <li><a href="#checklist">Checklist</a></li>
         <li><a href="#problemas">Problemas</a></li>
-        <li><a href="#quiz">Quiz</a></li>
       </ul>
 
       <div class="nav__actions">
@@ -89,6 +88,7 @@
             Introducción a <span class="gradient-text">PHP</span>
           </h1>
           <p class="hero__subtitle reveal">Conceptos y configuración del entorno de desarrollo</p>
+          <p class="hero__author reveal">Prof. Jeremías Erba</p>
 
           <p class="hero__typed reveal">
             Un lenguaje <span id="typed" class="typed" aria-hidden="true"></span><span class="caret" aria-hidden="true"></span>
@@ -98,7 +98,7 @@
           <p class="hero__lead reveal">
             PHP es el lenguaje de servidor más utilizado de la web. En esta guía vas a entender
             qué es, cómo funciona y cómo dejar tu computadora lista para programar con
-            <strong>VS Code</strong>, <strong>XAMPP</strong> y <strong>MySQL Workbench</strong>.
+            <strong>VS Code</strong> y <strong>XAMPP</strong>.
           </p>
 
           <div class="hero__cta reveal">
@@ -120,7 +120,7 @@
             </div>
             <div class="stat">
               <dt>herramientas</dt>
-              <dd><span class="stat__num" data-count="4">0</span></dd>
+              <dd><span class="stat__num" data-count="3">0</span></dd>
             </div>
             <div class="stat">
               <dt>gratuito</dt>
@@ -343,11 +343,11 @@ echo "hola mundo";
       <div class="container">
         <header class="section__head reveal">
           <span class="eyebrow">04 · Requisitos</span>
-          <h2>Cuatro herramientas, un entorno listo</h2>
-          <p class="section__lead">Para programar en PHP necesitamos estas cuatro piezas trabajando juntas.</p>
+          <h2>Tres herramientas, un entorno listo</h2>
+          <p class="section__lead">Para programar en PHP necesitamos estas tres piezas trabajando juntas.</p>
         </header>
 
-        <div class="cards-grid cards-grid--4">
+        <div class="cards-grid cards-grid--3">
           <article class="tool-card reveal">
             <span class="tool-card__icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
@@ -370,14 +370,6 @@ echo "hola mundo";
             </span>
             <h3>XAMPP</h3>
             <p>Paquete con los componentes ya configurados para trabajar juntos: <strong>PHP 8.x</strong>, <strong>Apache</strong> y <strong>MariaDB</strong> (compatible con MySQL).</p>
-          </article>
-
-          <article class="tool-card reveal">
-            <span class="tool-card__icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
-            </span>
-            <h3>MySQL Workbench</h3>
-            <p>Herramienta gráfica para diseñar y consultar la base de datos, conectándonos al servidor de XAMPP.</p>
           </article>
         </div>
 
@@ -408,10 +400,6 @@ echo "hola mundo";
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 6h.01M6 18h.01"/></svg>
               XAMPP
             </button>
-            <button class="tabs__btn" role="tab" aria-selected="false" aria-controls="panel-workbench" id="tab-workbench" type="button" tabindex="-1">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
-              MySQL Workbench
-            </button>
           </div>
 
           <!-- ---------- PANEL VS CODE ---------- -->
@@ -424,6 +412,10 @@ echo "hola mundo";
                 <div class="step__body">
                   <h4>Buscar Visual Studio Code en el navegador</h4>
                   <p>Entrá al sitio oficial y descargá la versión para Windows.</p>
+                  <figure class="step__shot">
+                    <img src="assets/pdf/vscode-01-buscar.webp" alt="Búsqueda de Visual Studio Code en el navegador" loading="lazy" decoding="async">
+                    <figcaption>Paso 1: buscar Visual Studio Code en el navegador.</figcaption>
+                  </figure>
                 </div>
               </li>
               <li class="step">
@@ -431,6 +423,10 @@ echo "hola mundo";
                 <div class="step__body">
                   <h4>Descargar</h4>
                   <p>Clic en <strong>“Download for Windows”</strong>; la descarga comienza automáticamente.</p>
+                  <figure class="step__shot">
+                    <img src="assets/pdf/vscode-02-descargar.webp" alt="Sitio oficial de Visual Studio Code con el botón Download for Windows" loading="lazy" decoding="async">
+                    <figcaption>Paso 2: sitio oficial y botón «Download for Windows».</figcaption>
+                  </figure>
                 </div>
               </li>
               <li class="step">
@@ -438,6 +434,10 @@ echo "hola mundo";
                 <div class="step__body">
                   <h4>Ejecutar el instalador</h4>
                   <p>Damos clic al instalador y aceptamos los términos.</p>
+                  <figure class="step__shot">
+                    <img src="assets/pdf/vscode-03-licencia.webp" alt="Instalador de Visual Studio Code mostrando el acuerdo de licencia" loading="lazy" decoding="async">
+                    <figcaption>Paso 3: aceptar los términos de la licencia.</figcaption>
+                  </figure>
                 </div>
               </li>
               <li class="step">
@@ -449,6 +449,10 @@ echo "hola mundo";
                     <li>Registrar Code como editor para tipos de archivos admitidos.</li>
                     <li>Agregar a <strong>PATH</strong>.</li>
                   </ul>
+                  <figure class="step__shot">
+                    <img src="assets/pdf/vscode-04-opciones.webp" alt="Tareas adicionales del instalador de Visual Studio Code" loading="lazy" decoding="async">
+                    <figcaption>Paso 4: tareas adicionales marcadas: acceso directo, editor y PATH.</figcaption>
+                  </figure>
                 </div>
               </li>
               <li class="step">
@@ -456,6 +460,10 @@ echo "hola mundo";
                 <div class="step__body">
                   <h4>Opciones de Copilot</h4>
                   <p>Seleccionar <strong>“Don’t add the copilot command”</strong> y pulsar <strong>Siguiente</strong>.</p>
+                  <figure class="step__shot">
+                    <img src="assets/pdf/vscode-05-copilot.webp" alt="Opciones de GitHub Copilot CLI en el instalador" loading="lazy" decoding="async">
+                    <figcaption>Paso 5: elegir «Don’t add the copilot command».</figcaption>
+                  </figure>
                 </div>
               </li>
               <li class="step">
@@ -463,6 +471,10 @@ echo "hola mundo";
                 <div class="step__body">
                   <h4>Finalizar</h4>
                   <p>Esperar a que termine la instalación y hacer clic en <strong>Finalizar</strong>.</p>
+                  <figure class="step__shot">
+                    <img src="assets/pdf/vscode-06-finalizar.webp" alt="Pantalla final del instalador de Visual Studio Code" loading="lazy" decoding="async">
+                    <figcaption>Paso 6: instalación completada, clic en Finalizar.</figcaption>
+                  </figure>
                 </div>
               </li>
               <li class="step">
@@ -479,6 +491,10 @@ echo "hola mundo";
                     <li>Buscar <strong>PHP Intelephense</strong> y abrir la opción disponible.</li>
                     <li>Clic en <strong>Install</strong>.</li>
                   </ol>
+                  <figure class="step__shot">
+                    <img src="assets/pdf/vscode-07-intelephense.webp" alt="Extensión PHP Intelephense en Visual Studio Code" loading="lazy" decoding="async">
+                    <figcaption>Paso 7: instalar la extensión PHP Intelephense.</figcaption>
+                  </figure>
                 </div>
               </li>
             </ol>
@@ -501,6 +517,10 @@ echo "hola mundo";
                   <div class="step__body">
                     <h4>Buscar XAMPP</h4>
                     <p>Buscamos “xampp” en el buscador y hacemos clic en el primer enlace (sitio oficial de Apache Friends).</p>
+                    <figure class="step__shot">
+                      <img src="assets/pdf/xampp-01-buscar.webp" alt="Búsqueda de XAMPP en el navegador" loading="lazy" decoding="async">
+                      <figcaption>Parte 1 · Paso 1: buscar XAMPP en el navegador.</figcaption>
+                    </figure>
                   </div>
                 </li>
                 <li class="step">
@@ -508,6 +528,10 @@ echo "hola mundo";
                   <div class="step__body">
                     <h4>Ir a la descarga</h4>
                     <p>Clic en <strong>“XAMPP para Windows”</strong>.</p>
+                    <figure class="step__shot">
+                      <img src="assets/pdf/xampp-02-descargar.webp" alt="Página de descargas de Apache Friends con XAMPP para Windows" loading="lazy" decoding="async">
+                      <figcaption>Paso 2: página oficial de Apache Friends, «XAMPP para Windows».</figcaption>
+                    </figure>
                   </div>
                 </li>
                 <li class="step">
@@ -515,6 +539,10 @@ echo "hola mundo";
                   <div class="step__body">
                     <h4>Guardar el instalador</h4>
                     <p>Elegimos dónde guardarlo. Recomendado: la carpeta <strong>Escritorio</strong>.</p>
+                    <figure class="step__shot">
+                      <img src="assets/pdf/xampp-03-guardar.webp" alt="Cuadro de diálogo para guardar el instalador de XAMPP" loading="lazy" decoding="async">
+                      <figcaption>Paso 3: elegir dónde guardar el instalador.</figcaption>
+                    </figure>
                   </div>
                 </li>
                 <li class="step">
@@ -522,6 +550,10 @@ echo "hola mundo";
                   <div class="step__body">
                     <h4>Ejecutar como administrador</h4>
                     <p>Clic derecho sobre el instalador → <strong>“Ejecutar como administrador”</strong>.</p>
+                    <figure class="step__shot step__shot--sm">
+                      <img src="assets/pdf/xampp-04-instalador.webp" alt="Instalador de XAMPP en el Escritorio" loading="lazy" decoding="async">
+                      <figcaption>Paso 4: ejecutar el instalador como administrador.</figcaption>
+                    </figure>
                   </div>
                 </li>
                 <li class="step">
@@ -529,6 +561,10 @@ echo "hola mundo";
                   <div class="step__body">
                     <h4>Pantalla de bienvenida</h4>
                     <p>Pulsamos <strong>Next</strong>.</p>
+                    <figure class="step__shot">
+                      <img src="assets/pdf/xampp-05-bienvenida.webp" alt="Pantalla de bienvenida del instalador de XAMPP" loading="lazy" decoding="async">
+                      <figcaption>Paso 5: pantalla de bienvenida, clic en Next.</figcaption>
+                    </figure>
                   </div>
                 </li>
                 <li class="step">
@@ -536,6 +572,10 @@ echo "hola mundo";
                   <div class="step__body">
                     <h4>Componentes</h4>
                     <p>Dejamos todos los componentes activados. Observamos que <strong>PHP</strong> ya viene marcado por defecto (no se puede desmarcar). Pulsamos <strong>Next</strong>.</p>
+                    <figure class="step__shot">
+                      <img src="assets/pdf/xampp-06-componentes.webp" alt="Selección de componentes de XAMPP con PHP marcado" loading="lazy" decoding="async">
+                      <figcaption>Paso 6: componentes activados; PHP ya viene marcado.</figcaption>
+                    </figure>
                   </div>
                 </li>
                 <li class="step">
@@ -543,6 +583,10 @@ echo "hola mundo";
                   <div class="step__body">
                     <h4>Carpeta de instalación</h4>
                     <p>Dejamos la carpeta por defecto, <code>C:\xampp</code>, y pulsamos <strong>Next</strong>.</p>
+                    <figure class="step__shot">
+                      <img src="assets/pdf/xampp-07-carpeta.webp" alt="Carpeta de instalación C:\xampp en el instalador" loading="lazy" decoding="async">
+                      <figcaption>Paso 7: carpeta de instalación C:\xampp.</figcaption>
+                    </figure>
                   </div>
                 </li>
                 <li class="step">
@@ -550,6 +594,10 @@ echo "hola mundo";
                   <div class="step__body">
                     <h4>Idioma</h4>
                     <p>Dejamos el idioma <strong>English</strong> que viene por defecto y pulsamos <strong>Next</strong>.</p>
+                    <figure class="step__shot">
+                      <img src="assets/pdf/xampp-08-idioma.webp" alt="Selección de idioma English en el instalador de XAMPP" loading="lazy" decoding="async">
+                      <figcaption>Paso 8: idioma English.</figcaption>
+                    </figure>
                   </div>
                 </li>
                 <li class="step">
@@ -557,6 +605,10 @@ echo "hola mundo";
                   <div class="step__body">
                     <h4>Comenzar la instalación</h4>
                     <p>Pulsamos <strong>Next</strong> para comenzar.</p>
+                    <figure class="step__shot">
+                      <img src="assets/pdf/xampp-09-instalar.webp" alt="Pantalla Ready to Install del instalador de XAMPP" loading="lazy" decoding="async">
+                      <figcaption>Paso 9: listo para comenzar la instalación.</figcaption>
+                    </figure>
                   </div>
                 </li>
                 <li class="step">
@@ -564,6 +616,10 @@ echo "hola mundo";
                   <div class="step__body">
                     <h4>Esperar</h4>
                     <p>Esperamos a que termine la instalación.</p>
+                    <figure class="step__shot">
+                      <img src="assets/pdf/xampp-10-esperar.webp" alt="Instalación de XAMPP en curso" loading="lazy" decoding="async">
+                      <figcaption>Paso 10: esperar a que termine la instalación.</figcaption>
+                    </figure>
                   </div>
                 </li>
                 <li class="step">
@@ -571,6 +627,10 @@ echo "hola mundo";
                   <div class="step__body">
                     <h4>Finalizar</h4>
                     <p>Dejamos marcada la casilla <strong>“Do you want to start the Control Panel now?”</strong> y pulsamos <strong>Finish</strong>.</p>
+                    <figure class="step__shot">
+                      <img src="assets/pdf/xampp-11-finalizar.webp" alt="Finalización del asistente de XAMPP con la casilla para iniciar el panel marcada" loading="lazy" decoding="async">
+                      <figcaption>Paso 11: dejar marcada la casilla y pulsar Finish.</figcaption>
+                    </figure>
                   </div>
                 </li>
               </ol>
@@ -595,16 +655,28 @@ echo "hola mundo";
                 <span class="chip"><strong>MySQL</strong> · base de datos</span>
               </div>
               <p>Por ahora iniciaremos solo <strong>Apache</strong> con el botón <strong>Start</strong>; MySQL lo usaremos más adelante.</p>
+              <figure class="step__shot">
+                <img src="assets/pdf/xampp-panel-iniciar.webp" alt="Panel de control de XAMPP con los botones Start de Apache y MySQL" loading="lazy" decoding="async">
+                <figcaption>Panel de control: iniciar Apache con Start.</figcaption>
+              </figure>
               <div class="callout callout--info">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
                 <p>Los mensajes en rojo sobre Tomcat (<strong>“Tomcat Not Found”</strong>) son normales: no lo usaremos en el curso y no afectan a Apache ni a PHP.</p>
               </div>
+              <figure class="step__shot">
+                <img src="assets/pdf/xampp-panel-running.webp" alt="Panel de control de XAMPP con Apache en verde y el aviso de Tomcat" loading="lazy" decoding="async">
+                <figcaption>Apache en verde. El aviso «Tomcat Not Found» es normal.</figcaption>
+              </figure>
             </div>
 
             <div class="panel__group">
               <h3 class="panel__group-title"><span>3</span> La carpeta htdocs</h3>
               <p>En <code>C:\xampp</code> encontramos la carpeta <code>htdocs</code>. Es sumamente importante: dentro de ella
               crearemos todos nuestros trabajos y proyectos para poder acceder a ellos desde el navegador web.</p>
+              <figure class="step__shot">
+                <img src="assets/pdf/xampp-htdocs.webp" alt="Explorador de archivos mostrando la carpeta htdocs dentro de C:\xampp" loading="lazy" decoding="async">
+                <figcaption>La carpeta htdocs dentro de C:\xampp.</figcaption>
+              </figure>
               <div class="path-box"><span class="path-box__icon">📁</span> C:\xampp\htdocs</div>
             </div>
 
@@ -623,6 +695,10 @@ echo "hola mundo";
 
 ?&gt;</code></pre>
               </div>
+              <figure class="step__shot">
+                <img src="assets/pdf/xampp-primer-archivo.webp" alt="Visual Studio Code con el archivo ejemplo1.php abierto" loading="lazy" decoding="async">
+                <figcaption>ejemplo1.php abierto en Visual Studio Code.</figcaption>
+              </figure>
               <div class="callout callout--warning">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg>
                 <p><strong>Consejo:</strong> cada instrucción de PHP termina con punto y coma (<code>;</code>). En el ejemplo
@@ -639,116 +715,17 @@ echo "hola mundo";
               </div>
               <p>En nuestro caso: <code>http://localhost/ejemplo1.php</code>. Si creamos otro archivo llamado
               <code>ejemplo2.php</code>, la dirección será <code>http://localhost/ejemplo2.php</code>.</p>
+              <figure class="step__shot">
+                <img src="assets/pdf/xampp-archivo-en-htdocs.webp" alt="Explorador de archivos mostrando ejemplo1.php dentro de htdocs" loading="lazy" decoding="async">
+                <figcaption>Comprobar que ejemplo1.php está dentro de htdocs.</figcaption>
+              </figure>
+              <figure class="step__shot">
+                <img src="assets/pdf/resultado-localhost.webp" alt="Navegador mostrando hola mundo en http://localhost/ejemplo1.php" loading="lazy" decoding="async">
+                <figcaption>Resultado en el navegador: hola mundo.</figcaption>
+              </figure>
             </div>
           </div>
 
-          <!-- ---------- PANEL WORKBENCH ---------- -->
-          <div class="tabs__panel" id="panel-workbench" role="tabpanel" aria-labelledby="tab-workbench" hidden>
-            <p class="panel__lead">Workbench es una interfaz gráfica para hacer operaciones dentro de una base de datos.</p>
-
-            <div class="callout callout--warning">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg>
-              <p><strong>Importante:</strong> no instalaremos el motor de MySQL por separado, sino únicamente su
-              interfaz gráfica, <strong>MySQL Workbench</strong>. A través de ella nos conectaremos directamente al
-              servidor de MySQL incluido en XAMPP.</p>
-            </div>
-
-            <div class="panel__group">
-              <h3 class="panel__group-title"><span>1</span> Instalación</h3>
-              <ol class="steps">
-                <li class="step">
-                  <span class="step__num">1</span>
-                  <div class="step__body"><h4>Buscar MySQL Workbench</h4><p>En el navegador, entramos al sitio oficial de MySQL.</p></div>
-                </li>
-                <li class="step">
-                  <span class="step__num">2</span>
-                  <div class="step__body"><h4>Downloads</h4><p>Clic en <strong>“Downloads”</strong>.</p></div>
-                </li>
-                <li class="step">
-                  <span class="step__num">3</span>
-                  <div class="step__body"><h4>MySQL Community Edition</h4><p>Clic en <strong>“MySQL Community Edition”</strong>.</p></div>
-                </li>
-                <li class="step">
-                  <span class="step__num">4</span>
-                  <div class="step__body"><h4>MySQL Workbench</h4><p>Clic en <strong>“MySQL Workbench”</strong>.</p></div>
-                </li>
-                <li class="step">
-                  <span class="step__num">5</span>
-                  <div class="step__body"><h4>Archives</h4><p>Clic en <strong>“Archives”</strong>.</p></div>
-                </li>
-                <li class="step">
-                  <span class="step__num">6</span>
-                  <div class="step__body"><h4>Elegir versión</h4><p>Seleccionamos la versión <strong>8.0.47</strong> y damos clic en <strong>Download</strong>.</p></div>
-                </li>
-                <li class="step">
-                  <span class="step__num">7</span>
-                  <div class="step__body"><h4>Instalar</h4><p>Una vez descargado, damos doble clic al ejecutable y seguimos el asistente de instalación.</p></div>
-                </li>
-              </ol>
-            </div>
-
-            <div class="panel__group">
-              <h3 class="panel__group-title"><span>2</span> Configuración</h3>
-              <ol class="steps">
-                <li class="step">
-                  <span class="step__num">1</span>
-                  <div class="step__body">
-                    <h4>Eliminar conexiones existentes</h4>
-                    <p>Clic derecho sobre cada conexión → <strong>“Delete Connection”</strong>.</p>
-                  </div>
-                </li>
-                <li class="step">
-                  <span class="step__num">2</span>
-                  <div class="step__body">
-                    <h4>Iniciar los servicios</h4>
-                    <p>Abrimos XAMPP e iniciamos <strong>Apache</strong> y <strong>MySQL</strong>. Observamos que MySQL se abre en el puerto <strong>3306</strong>.</p>
-                  </div>
-                </li>
-                <li class="step">
-                  <span class="step__num">3</span>
-                  <div class="step__body">
-                    <h4>Agregar una conexión</h4>
-                    <p>Clic en el botón <strong>“+”</strong> para agregar una nueva conexión SQL.</p>
-                  </div>
-                </li>
-                <li class="step">
-                  <span class="step__num">4</span>
-                  <div class="step__body">
-                    <h4>Completar los datos</h4>
-                    <p>Colocamos los datos que aparecen por pantalla y hacemos clic en <strong>OK</strong>. Valores habituales en XAMPP:</p>
-                    <div class="table-wrap">
-                      <table>
-                        <thead>
-                          <tr><th>Campo</th><th>Valor</th></tr>
-                        </thead>
-                        <tbody>
-                          <tr><td>Connection Name</td><td><code>Local XAMPP</code></td></tr>
-                          <tr><td>Hostname</td><td><code>127.0.0.1</code></td></tr>
-                          <tr><td>Port</td><td><code>3306</code></td></tr>
-                          <tr><td>Username</td><td><code>root</code></td></tr>
-                          <tr><td>Password</td><td><em>(vacía)</em></td></tr>
-                        </tbody>
-                      </table>
-                    </div>
-                  </div>
-                </li>
-                <li class="step">
-                  <span class="step__num">5</span>
-                  <div class="step__body">
-                    <h4>Abrir la conexión</h4>
-                    <p>Clic dentro del recuadro de la conexión creada y luego en <strong>“Continue Anyway”</strong>.</p>
-                  </div>
-                </li>
-                <li class="step">
-                  <span class="step__num">6</span>
-                  <div class="step__body">
-                    <h4>Listo</h4>
-                    <p>Se abre la ventana de MySQL Workbench: la interfaz gráfica para trabajar con la base de datos.</p>
-                  </div>
-                </li>
-              </ol>
-            </div>
-          </div>
         </div>
       </div>
     </section>
@@ -788,15 +765,10 @@ echo "hola mundo";
 ?&gt;</code></pre>
             </div>
 
-            <div class="browser-mock float" aria-hidden="true">
-              <div class="browser-mock__bar">
-                <span class="dot dot--red"></span>
-                <span class="dot dot--yellow"></span>
-                <span class="dot dot--green"></span>
-                <span class="browser-mock__url">http://localhost/ejemplo1.php</span>
-              </div>
-              <div class="browser-mock__content">hola mundo</div>
-            </div>
+            <figure class="step__shot step__shot--result">
+              <img src="assets/pdf/resultado-localhost.webp" alt="Navegador mostrando el resultado hola mundo al abrir http://localhost/ejemplo1.php" loading="lazy" decoding="async">
+              <figcaption>Resultado real en el navegador: <code>http://localhost/ejemplo1.php</code>.</figcaption>
+            </figure>
           </div>
         </div>
       </div>
@@ -859,13 +831,6 @@ echo "hola mundo";
                 <span class="check__text">Extensión <strong>PHP Intelephense</strong> instalada en Visual Studio Code.</span>
               </label>
             </li>
-            <li>
-              <label class="check">
-                <input type="checkbox" data-check="workbench">
-                <span class="check__box" aria-hidden="true"></span>
-                <span class="check__text"><strong>MySQL Workbench</strong> conectado al servidor de XAMPP (puerto 3306).</span>
-              </label>
-            </li>
           </ul>
         </div>
       </div>
@@ -926,40 +891,6 @@ echo "hola mundo";
       </div>
     </section>
 
-    <!-- ===================== QUIZ ===================== -->
-    <section class="section" id="quiz">
-      <div class="container">
-        <header class="section__head reveal">
-          <span class="eyebrow">09 · Autoevaluación</span>
-          <h2>Poné a prueba lo aprendido</h2>
-          <p class="section__lead">Seis preguntas rápidas sobre los conceptos y la configuración del entorno.</p>
-        </header>
-
-        <div class="quiz reveal" id="quizBox">
-          <div class="quiz__score" id="quizScore" hidden>
-            <div class="quiz__score-ring">
-              <svg viewBox="0 0 120 120" aria-hidden="true">
-                <circle class="ring-bg" cx="60" cy="60" r="52"></circle>
-                <circle class="ring-fg" cx="60" cy="60" r="52" id="quizRing"></circle>
-              </svg>
-              <span id="quizScoreText">0/6</span>
-            </div>
-            <div>
-              <h3 id="quizScoreTitle">¡Resultado!</h3>
-              <p id="quizScoreMsg"></p>
-            </div>
-            <button class="btn btn--small btn--ghost" id="quizReset" type="button">Volver a intentar</button>
-          </div>
-
-          <div id="quizQuestions"></div>
-
-          <div class="quiz__progress">
-            <span id="quizProgressText">0 de 6 respondidas</span>
-            <div class="progress"><span id="quizProgressFill"></span></div>
-          </div>
-        </div>
-      </div>
-    </section>
   </main>
 
   <!-- ===================== FOOTER ===================== -->
@@ -988,7 +919,6 @@ echo "hola mundo";
         <ul>
           <li><a href="#checklist">Checklist</a></li>
           <li><a href="#problemas">Problemas frecuentes</a></li>
-          <li><a href="#quiz">Autoevaluación</a></li>
           <li><a href="https://www.php.net/manual/es/" target="_blank" rel="noopener">Documentación oficial</a></li>
         </ul>
       </div>
@@ -1003,6 +933,11 @@ echo "hola mundo";
   <button class="to-top" id="toTop" type="button" aria-label="Volver arriba">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
   </button>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Imagen ampliada" hidden>
+    <button class="lightbox__close" id="lightboxClose" type="button" aria-label="Cerrar imagen">&times;</button>
+    <img id="lightboxImg" alt="">
+  </div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup-templating.min.js" defer></script>

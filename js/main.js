@@ -410,167 +410,48 @@
   });
 
   /* ---------------------------------------------------------
-     Autoevaluación (quiz)
+     Ampliar capturas del PDF (lightbox)
      --------------------------------------------------------- */
-  var quizData = [
-    {
-      q: "¿Dónde se ejecuta el código PHP?",
-      options: ["En el navegador del usuario", "En el servidor web", "En el editor de código", "En la base de datos"],
-      correct: 1,
-      why: "PHP es un lenguaje del lado del servidor: el código se ejecuta en el servidor y el navegador solo recibe el resultado, normalmente HTML."
-    },
-    {
-      q: "¿Qué componente recibe la petición y entrega el archivo .php al intérprete?",
-      options: ["Apache", "MySQL", "Intelephense", "MySQL Workbench"],
-      correct: 0,
-      why: "Apache es el servidor web: recibe la petición del navegador y pasa el archivo .php al intérprete de PHP."
-    },
-    {
-      q: "¿Dónde deben guardarse los archivos para poder verlos desde el navegador?",
-      options: ["En C:\\xampp\\htdocs", "En el Escritorio", "En C:\\Archivos de programa", "En cualquier carpeta de OneDrive"],
-      correct: 0,
-      why: "La carpeta htdocs de XAMPP es la raíz del servidor: todo lo que esté ahí se puede abrir con http://localhost/…"
-    },
-    {
-      q: "¿Cuál es la URL correcta para probar ejemplo1.php?",
-      options: ["file:///C:/xampp/htdocs/ejemplo1.php", "http://localhost/ejemplo1.php", "http://localhost:3306/ejemplo1.php", "C:\\xampp\\htdocs\\ejemplo1.php"],
-      correct: 1,
-      why: "Con Apache iniciado se accede con http://localhost/nombreArchivo.php. Abrirlo con file:/// muestra el código, no el resultado."
-    },
-    {
-      q: "¿Qué puerto usa MySQL en XAMPP?",
-      options: ["80", "443", "3306", "8080"],
-      correct: 2,
-      why: "MySQL se abre en el puerto 3306. Apache usa el 80 (y el 443 para HTTPS)."
-    },
-    {
-      q: "El navegador muestra el código PHP en lugar del resultado. ¿Qué ocurrió?",
-      options: ["Abriste el archivo con file:/// en vez de http://localhost/…", "Apache está lento", "Falta instalar MySQL", "El código tiene un error de sintaxis"],
-      correct: 0,
-      why: "Al abrir el archivo directamente con file:///, el navegador lo muestra como texto. Siempre hay que usar http://localhost/… con Apache iniciado."
+  var lightbox = $("#lightbox");
+  var lightboxImg = $("#lightboxImg");
+  var lightboxClose = $("#lightboxClose");
+  var lightboxTrigger = null;
+
+  function closeLightbox() {
+    if (!lightbox || lightbox.hidden) return;
+    lightbox.hidden = true;
+    if (lightboxImg) {
+      lightboxImg.src = "";
+      lightboxImg.alt = "";
     }
-  ];
-
-  var quizBox = $("#quizBox");
-  var quizQuestionsEl = $("#quizQuestions");
-  var quizScoreEl = $("#quizScore");
-  var quizScoreText = $("#quizScoreText");
-  var quizScoreTitle = $("#quizScoreTitle");
-  var quizScoreMsg = $("#quizScoreMsg");
-  var quizRing = $("#quizRing");
-  var quizReset = $("#quizReset");
-  var quizProgressText = $("#quizProgressText");
-  var quizProgressFill = $("#quizProgressFill");
-
-  var quizAnswered = 0;
-  var quizCorrect = 0;
-
-  function renderQuiz() {
-    if (!quizQuestionsEl) return;
-    quizQuestionsEl.innerHTML = quizData.map(function (item, i) {
-      return '<article class="quiz-q" data-index="' + i + '">' +
-        '<h3 class="quiz-q__title"><span class="quiz-q__num">' + (i + 1) + '</span>' +
-        '<span>' + item.q + '</span></h3>' +
-        '<div class="quiz-q__options">' +
-        item.options.map(function (opt, j) {
-          return '<button class="quiz-option" type="button" data-option="' + j + '">' +
-            '<span class="quiz-option__letter">' + "ABCD"[j] + '</span>' +
-            '<span>' + opt + '</span>' +
-            '</button>';
-        }).join("") +
-        '</div>' +
-        '<div class="quiz-q__feedback" role="status"></div>' +
-        '</article>';
-    }).join("");
-  }
-
-  function updateQuizProgress() {
-    if (quizProgressText) {
-      quizProgressText.textContent = quizAnswered + " de " + quizData.length + " respondidas";
-    }
-    if (quizProgressFill) {
-      quizProgressFill.style.width = (quizAnswered / quizData.length) * 100 + "%";
+    document.body.style.overflow = "";
+    if (lightboxTrigger && typeof lightboxTrigger.focus === "function") {
+      lightboxTrigger.focus();
     }
   }
 
-  function showQuizScore() {
-    if (!quizScoreEl) return;
-    var total = quizData.length;
-    var pct = Math.round((quizCorrect / total) * 100);
-    var circumference = 2 * Math.PI * 52;
-
-    quizScoreEl.hidden = false;
-    if (quizScoreText) quizScoreText.textContent = quizCorrect + "/" + total;
-    if (quizRing) {
-      quizRing.style.strokeDasharray = circumference;
-      quizRing.style.strokeDashoffset = circumference * (1 - quizCorrect / total);
-    }
-
-    if (quizScoreTitle) {
-      quizScoreTitle.textContent = pct === 100 ? "¡Perfecto!" : pct >= 66 ? "¡Muy bien!" : "Sigue repasando";
-    }
-    if (quizScoreMsg) {
-      quizScoreMsg.textContent = pct === 100
-        ? "Dominás los conceptos y la configuración del entorno. ¡Listo para programar!"
-        : pct >= 66
-          ? "Tenés una buena base. Repasá las respuestas marcadas y volvé a intentarlo."
-          : "Te recomendamos repasar las secciones de funcionamiento e instalación antes de continuar.";
-    }
-
-    if (!reduceMotion) {
-      window.setTimeout(function () {
-        quizScoreEl.scrollIntoView({ behavior: "smooth", block: "center" });
-      }, 150);
-    }
-  }
-
-  function resetQuiz() {
-    quizAnswered = 0;
-    quizCorrect = 0;
-    if (quizScoreEl) quizScoreEl.hidden = true;
-    renderQuiz();
-    updateQuizProgress();
-  }
-
-  if (quizQuestionsEl) {
-    renderQuiz();
-    updateQuizProgress();
-
-    quizQuestionsEl.addEventListener("click", function (e) {
-      var btn = e.target.closest(".quiz-option");
-      if (!btn) return;
-
-      var card = btn.closest(".quiz-q");
-      if (!card || card.classList.contains("is-answered")) return;
-      card.classList.add("is-answered");
-
-      var index = parseInt(card.getAttribute("data-index"), 10);
-      var chosen = parseInt(btn.getAttribute("data-option"), 10);
-      var correct = quizData[index].correct;
-      var isRight = chosen === correct;
-
-      $$(".quiz-option", card).forEach(function (option, j) {
-        option.disabled = true;
-        if (j === correct) option.classList.add("is-correct");
-      });
-      if (!isRight) btn.classList.add("is-wrong");
-
-      var feedback = $(".quiz-q__feedback", card);
-      if (feedback) {
-        feedback.textContent = (isRight ? "✅ ¡Correcto! " : "❌ No exactamente. ") + quizData[index].why;
-        feedback.classList.add("is-visible", isRight ? "ok" : "bad");
+  if (lightbox && lightboxImg) {
+    document.addEventListener("click", function (e) {
+      var target = e.target;
+      if (target && target.closest) {
+        var shot = target.closest(".step__shot img");
+        if (shot) {
+          lightboxTrigger = shot;
+          lightboxImg.src = shot.currentSrc || shot.src;
+          lightboxImg.alt = shot.alt || "";
+          lightbox.hidden = false;
+          document.body.style.overflow = "hidden";
+          if (lightboxClose) lightboxClose.focus();
+          return;
+        }
       }
-
-      quizAnswered += 1;
-      if (isRight) quizCorrect += 1;
-      updateQuizProgress();
-
-      if (quizAnswered === quizData.length) {
-        window.setTimeout(showQuizScore, 350);
-      }
+      if (target === lightbox) closeLightbox();
     });
 
-    if (quizReset) quizReset.addEventListener("click", resetQuiz);
+    if (lightboxClose) lightboxClose.addEventListener("click", closeLightbox);
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") closeLightbox();
+    });
   }
 
   /* ---------------------------------------------------------

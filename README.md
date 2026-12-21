@@ -6,18 +6,17 @@ Incluye todo el contenido del PDF como recurso web interactivo:
 
 - ¿Qué es PHP y cómo funciona? (diagrama animado del flujo de una petición)
 - Características y requisitos del lenguaje
-- Instalación paso a paso de **Visual Studio Code + Intelephense**, **XAMPP** y **MySQL Workbench**
+- Instalación paso a paso de **Visual Studio Code + Intelephense** y **XAMPP**, con las capturas del PDF (ampliables con clic)
 - Primer programa `ejemplo1.php`
 - Lista de verificación interactiva (guarda tu progreso en el navegador)
 - Problemas frecuentes
-- Autoevaluación con 6 preguntas
 
 ## Características técnicas
 
 - HTML, CSS y JavaScript puros: **sin build, sin dependencias instalables**
 - Diseño **responsive** (móvil, tablet y escritorio)
 - **Animaciones** al hacer scroll, texto animado, contadores y transiciones
-- **Tema claro / oscuro** con preferencia guardada
+- **Tema claro / oscuro** (paleta azul en oscuro) con preferencia guardada
 - Accesibilidad: navegación por teclado, `aria-*`, respeto por `prefers-reduced-motion`
 - Listo para **GitHub Pages**
 
@@ -31,7 +30,8 @@ web-php-docente/
 ├── js/
 │   └── main.js
 ├── assets/
-│   └── favicon.svg
+│   ├── favicon.svg
+│   └── pdf/          # capturas extraídas del PDF (WebP)
 ├── .nojekyll
 └── README.md
 ```
@@ -81,8 +81,8 @@ Si querés que la URL sea `https://TU-USUARIO.github.io`, nombrá el repositorio
 
 - **Colores y tipografías:** variables al inicio de `css/styles.css` (`:root`, `[data-theme="dark"]`, `[data-theme="light"]`).
 - **Contenido:** todo el texto está en `index.html`, organizado por secciones con `id`.
-- **Preguntas del quiz:** array `quizData` en `js/main.js`.
 - **Checklist:** inputs con `data-check` en `index.html`.
+- **Capturas:** archivos en `assets/pdf/`; se amplían con clic (lightbox en `js/main.js`).
 
 ## Créditos
 
