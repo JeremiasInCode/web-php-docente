@@ -51,9 +51,9 @@
 
       <ul class="nav__menu" id="navMenu">
         <li><a href="#que-es">¿Qué es?</a></li>
-        <li><a href="#como-funciona">Cómo funciona</a></li>
         <li><a href="#caracteristicas">Características</a></li>
         <li><a href="#requisitos">Requisitos</a></li>
+        <li><a href="#como-funciona">Cómo funciona</a></li>
         <li><a href="#instalacion">Instalación</a></li>
         <li><a href="#checklist">Checklist</a></li>
         <li><a href="#problemas">Problemas</a></li>
@@ -220,15 +220,108 @@ echo "hola mundo";
       </div>
     </section>
 
+    <!-- ===================== CARACTERÍSTICAS ===================== -->
+    <section class="section section--alt" id="caracteristicas">
+      <div class="container">
+        <header class="section__head reveal">
+          <span class="eyebrow">02 · Características</span>
+          <h2>Tres razones para aprenderlo</h2>
+          <p class="section__lead">Las características que hacen de PHP una herramienta accesible y muy extendida.</p>
+        </header>
+
+        <div class="cards-grid cards-grid--3">
+          <article class="card reveal">
+            <span class="card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </span>
+            <h3>Interpretado y de tipado dinámico</h3>
+            <p>
+              No hace falta compilar: guardás los cambios, recargás el navegador y ves el resultado.
+              Tampoco se declara el tipo de dato de las variables, igual que en JavaScript.
+            </p>
+            <span class="card__tag">Sin compilación</span>
+          </article>
+
+          <article class="card reveal">
+            <span class="card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+            </span>
+            <h3>Multiplataforma</h3>
+            <p>
+              Funciona en Windows, Linux y macOS. En este curso utilizaremos Windows, con XAMPP
+              como paquete que integra todo lo necesario.
+            </p>
+            <span class="card__tag">Windows · Linux · macOS</span>
+          </article>
+
+          <article class="card reveal">
+            <span class="card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </span>
+            <h3>Gratuito y de código abierto</h3>
+            <p>
+              Cualquier persona puede contribuir. Hay mucha documentación, foros y tutoriales,
+              algo que no siempre ocurre en lenguajes más nuevos.
+            </p>
+            <span class="card__tag">Open source</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== REQUISITOS ===================== -->
+    <section class="section" id="requisitos">
+      <div class="container">
+        <header class="section__head reveal">
+          <span class="eyebrow">03 · Requisitos</span>
+          <h2>Tres herramientas, un entorno listo</h2>
+          <p class="section__lead">Para programar en PHP necesitamos estas tres piezas trabajando juntas.</p>
+        </header>
+
+        <div class="cards-grid cards-grid--3">
+          <article class="tool-card reveal">
+            <span class="tool-card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </span>
+            <h3>Navegador web</h3>
+            <p>Desde donde solicitamos las páginas y visualizamos el resultado de nuestros programas.</p>
+          </article>
+
+          <article class="tool-card reveal">
+            <span class="tool-card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </span>
+            <h3>Visual Studio Code</h3>
+            <p>Editor de código donde escribimos y guardamos los archivos <code>.php</code>. Usaremos la extensión <strong>PHP Intelephense</strong>.</p>
+          </article>
+
+          <article class="tool-card reveal">
+            <span class="tool-card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 6h.01M6 18h.01"/></svg>
+            </span>
+            <h3>XAMPP</h3>
+            <p>Paquete con los componentes ya configurados para trabajar juntos: <strong>PHP 8.x</strong>, <strong>Apache</strong> y <strong>MariaDB</strong> (compatible con MySQL).</p>
+          </article>
+        </div>
+
+        <div class="callout callout--success reveal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          <p>XAMPP reúne el <strong>intérprete de PHP</strong>, el <strong>servidor web Apache</strong> y el
+          <strong>gestor de base de datos MariaDB</strong> en una sola instalación.</p>
+        </div>
+      </div>
+    </section>
+
     <!-- ===================== CÓMO FUNCIONA ===================== -->
     <section class="section section--alt" id="como-funciona">
       <div class="container">
         <header class="section__head reveal">
-          <span class="eyebrow">02 · Funcionamiento</span>
+          <span class="eyebrow">04 · Funcionamiento</span>
           <h2>¿Cómo funciona una <span class="gradient-text">petición</span>?</h2>
           <p class="section__lead">
-            Tu navegador es el <strong>cliente</strong> y pide una página; el <strong>servidor</strong> la procesa y
-            responde. Seguí el recorrido paso a paso y mirá dónde entra en juego XAMPP.
+            Antes de instalar las herramientas, mirá cómo se conecta todo: tu navegador es el
+            <strong>cliente</strong> y pide una página; el <strong>servidor</strong> la procesa y responde.
+            Seguí el recorrido paso a paso y mirá dónde entra en juego XAMPP.
           </p>
         </header>
 
@@ -420,98 +513,6 @@ echo "hola mundo";
               <span class="card__tag">Carpeta pública</span>
             </article>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================== CARACTERÍSTICAS ===================== -->
-    <section class="section" id="caracteristicas">
-      <div class="container">
-        <header class="section__head reveal">
-          <span class="eyebrow">03 · Características</span>
-          <h2>Tres razones para aprenderlo</h2>
-          <p class="section__lead">Las características que hacen de PHP una herramienta accesible y muy extendida.</p>
-        </header>
-
-        <div class="cards-grid cards-grid--3">
-          <article class="card reveal">
-            <span class="card__icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-            </span>
-            <h3>Interpretado y de tipado dinámico</h3>
-            <p>
-              No hace falta compilar: guardás los cambios, recargás el navegador y ves el resultado.
-              Tampoco se declara el tipo de dato de las variables, igual que en JavaScript.
-            </p>
-            <span class="card__tag">Sin compilación</span>
-          </article>
-
-          <article class="card reveal">
-            <span class="card__icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
-            </span>
-            <h3>Multiplataforma</h3>
-            <p>
-              Funciona en Windows, Linux y macOS. En este curso utilizaremos Windows, con XAMPP
-              como paquete que integra todo lo necesario.
-            </p>
-            <span class="card__tag">Windows · Linux · macOS</span>
-          </article>
-
-          <article class="card reveal">
-            <span class="card__icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-            </span>
-            <h3>Gratuito y de código abierto</h3>
-            <p>
-              Cualquier persona puede contribuir. Hay mucha documentación, foros y tutoriales,
-              algo que no siempre ocurre en lenguajes más nuevos.
-            </p>
-            <span class="card__tag">Open source</span>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================== REQUISITOS ===================== -->
-    <section class="section section--alt" id="requisitos">
-      <div class="container">
-        <header class="section__head reveal">
-          <span class="eyebrow">04 · Requisitos</span>
-          <h2>Tres herramientas, un entorno listo</h2>
-          <p class="section__lead">Para programar en PHP necesitamos estas tres piezas trabajando juntas.</p>
-        </header>
-
-        <div class="cards-grid cards-grid--3">
-          <article class="tool-card reveal">
-            <span class="tool-card__icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-            </span>
-            <h3>Navegador web</h3>
-            <p>Desde donde solicitamos las páginas y visualizamos el resultado de nuestros programas.</p>
-          </article>
-
-          <article class="tool-card reveal">
-            <span class="tool-card__icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-            </span>
-            <h3>Visual Studio Code</h3>
-            <p>Editor de código donde escribimos y guardamos los archivos <code>.php</code>. Usaremos la extensión <strong>PHP Intelephense</strong>.</p>
-          </article>
-
-          <article class="tool-card reveal">
-            <span class="tool-card__icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 6h.01M6 18h.01"/></svg>
-            </span>
-            <h3>XAMPP</h3>
-            <p>Paquete con los componentes ya configurados para trabajar juntos: <strong>PHP 8.x</strong>, <strong>Apache</strong> y <strong>MariaDB</strong> (compatible con MySQL).</p>
-          </article>
-        </div>
-
-        <div class="callout callout--success reveal">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-          <p>XAMPP reúne el <strong>intérprete de PHP</strong>, el <strong>servidor web Apache</strong> y el
-          <strong>gestor de base de datos MariaDB</strong> en una sola instalación.</p>
         </div>
       </div>
     </section>
@@ -1049,8 +1050,8 @@ echo "hola mundo";
         <h4>Contenido</h4>
         <ul>
           <li><a href="#que-es">¿Qué es PHP?</a></li>
-          <li><a href="#como-funciona">Cómo funciona</a></li>
           <li><a href="#requisitos">Requisitos</a></li>
+          <li><a href="#como-funciona">Cómo funciona</a></li>
           <li><a href="#instalacion">Instalación</a></li>
         </ul>
       </div>

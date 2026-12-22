@@ -4,8 +4,9 @@ Sitio educativo de una sola página sobre **PHP: conceptos y configuración del 
 
 Incluye todo el contenido del PDF como recurso web interactivo:
 
-- ¿Qué es PHP y cómo funciona? (simulación animada paso a paso de la petición navegador ⇄ servidor y el rol de XAMPP)
+- ¿Qué es PHP?
 - Características y requisitos del lenguaje
+- ¿Cómo funciona una petición? (simulación animada navegador ⇄ servidor y el rol de XAMPP, justo antes de la instalación)
 - Instalación paso a paso de **Visual Studio Code + Intelephense** y **XAMPP**, con las capturas del PDF (ampliables con clic)
 - Primer programa `ejemplo1.php`
 - Lista de verificación interactiva (guarda tu progreso en el navegador)
