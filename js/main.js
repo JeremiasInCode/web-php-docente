@@ -233,6 +233,132 @@
   }
 
   /* ---------------------------------------------------------
+     Simulación: petición del navegador al servidor (XAMPP)
+     --------------------------------------------------------- */
+  var reqDemo = $("[data-req]");
+  if (reqDemo) {
+    var reqStepEls = $$("[data-req-step]", reqDemo);
+    var reqCurrent = $("[data-req-current]", reqDemo);
+    var reqTitle = $("[data-req-title]", reqDemo);
+    var reqPrev = $("[data-req-prev]", reqDemo);
+    var reqNext = $("[data-req-next]", reqDemo);
+    var reqPlay = $("[data-req-play]", reqDemo);
+    var reqIndex = reduceMotion ? Math.max(reqStepEls.length - 1, 0) : 0;
+    var reqPaused = reduceMotion;
+    var reqInView = false;
+    var reqTimer = null;
+    var reqFirstPlay = reduceMotion;
+    var reqSawView = reduceMotion;
+    var REQ_DELAYS = [3000, 3400, 3400, 4200];
+
+    function renderReq() {
+      reqDemo.setAttribute("data-step", String(reqIndex));
+      reqStepEls.forEach(function (el, i) {
+        el.classList.toggle("is-active", i === reqIndex);
+      });
+      if (reqCurrent) reqCurrent.textContent = String(reqIndex + 1);
+      if (reqTitle && reqStepEls[reqIndex]) {
+        var heading = $("h3", reqStepEls[reqIndex]);
+        if (heading) reqTitle.textContent = heading.textContent;
+      }
+    }
+
+    function updateReqPlayButton() {
+      reqDemo.classList.toggle("is-paused", reqPaused);
+      if (!reqPlay) return;
+      reqPlay.classList.toggle("is-paused", reqPaused);
+      var label = reqPaused ? "Reproducir animación" : "Pausar animación";
+      reqPlay.setAttribute("aria-label", label);
+      reqPlay.setAttribute("title", label);
+    }
+
+    function stopReqTimer() {
+      window.clearTimeout(reqTimer);
+      reqTimer = null;
+    }
+
+    // Reinicia las animaciones CSS del paso actual (útil al entrar en pantalla)
+    function restartReqAnimate() {
+      if (reduceMotion) return;
+      reqDemo.setAttribute("data-step", "idle");
+      void reqDemo.offsetWidth;
+      renderReq();
+    }
+
+    function scheduleReq() {
+      stopReqTimer();
+      if (reqPaused || !reqInView || document.hidden || !reqStepEls.length) return;
+      reqTimer = window.setTimeout(function () {
+        reqIndex = (reqIndex + 1) % reqStepEls.length;
+        renderReq();
+        scheduleReq();
+      }, REQ_DELAYS[reqIndex] || 3200);
+    }
+
+    function goToReqStep(i) {
+      if (!reqStepEls.length) return;
+      reqIndex = (i + reqStepEls.length) % reqStepEls.length;
+      renderReq();
+      scheduleReq();
+    }
+
+    if (reqPrev) {
+      reqPrev.addEventListener("click", function () { goToReqStep(reqIndex - 1); });
+    }
+    if (reqNext) {
+      reqNext.addEventListener("click", function () { goToReqStep(reqIndex + 1); });
+    }
+    if (reqPlay) {
+      reqPlay.addEventListener("click", function () {
+        reqPaused = !reqPaused;
+        updateReqPlayButton();
+        if (reqPaused) {
+          stopReqTimer();
+          return;
+        }
+        if (reqFirstPlay) {
+          reqFirstPlay = false;
+          goToReqStep(0);
+          return;
+        }
+        scheduleReq();
+      });
+    }
+
+    renderReq();
+    updateReqPlayButton();
+
+    if ("IntersectionObserver" in window) {
+      var reqObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          reqInView = entry.isIntersecting;
+          if (reqInView) {
+            if (!reqSawView) {
+              reqSawView = true;
+              restartReqAnimate();
+            }
+            scheduleReq();
+          } else {
+            stopReqTimer();
+          }
+        });
+      }, { threshold: 0.15 });
+      reqObserver.observe(reqDemo);
+    } else {
+      reqInView = true;
+      scheduleReq();
+    }
+
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) {
+        stopReqTimer();
+      } else {
+        scheduleReq();
+      }
+    });
+  }
+
+  /* ---------------------------------------------------------
      Pestañas de instalación
      --------------------------------------------------------- */
   var tabButtons = $$(".tabs__btn");

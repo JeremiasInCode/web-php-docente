@@ -225,66 +225,201 @@ echo "hola mundo";
       <div class="container">
         <header class="section__head reveal">
           <span class="eyebrow">02 · Funcionamiento</span>
-          <h2>¿Cómo funciona?</h2>
-          <p class="section__lead">El recorrido completo de una petición, desde el navegador hasta la respuesta final.</p>
+          <h2>¿Cómo funciona una <span class="gradient-text">petición</span>?</h2>
+          <p class="section__lead">
+            Tu navegador es el <strong>cliente</strong> y pide una página; el <strong>servidor</strong> la procesa y
+            responde. Seguí el recorrido paso a paso y mirá dónde entra en juego XAMPP.
+          </p>
         </header>
 
-        <div class="flow reveal">
-          <div class="flow__node">
-            <span class="flow__icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
-            </span>
-            <span class="flow__step">1</span>
-            <h3>Navegador</h3>
-            <p>Pide una página.</p>
+        <!-- Simulación animada: navegador ⇄ servidor local (XAMPP) -->
+        <div class="req reveal" id="reqDemo" data-req data-step="0" role="group" aria-label="Recorrido animado de una petición desde el navegador hasta el servidor local">
+          <div class="req__top">
+            <div class="req__now">
+              <span class="req__live" aria-hidden="true"></span>
+              <span class="req__now-label">Paso <strong data-req-current>1</strong> de 4</span>
+              <span class="req__now-title" data-req-title>El navegador pide la página</span>
+            </div>
+            <div class="req__controls">
+              <button class="req__btn" type="button" data-req-prev aria-label="Paso anterior" title="Paso anterior">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+              </button>
+              <button class="req__btn req__btn--play" type="button" data-req-play aria-label="Pausar animación" title="Pausar animación">
+                <svg class="icon icon--pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+                <svg class="icon icon--play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+              </button>
+              <button class="req__btn" type="button" data-req-next aria-label="Paso siguiente" title="Paso siguiente">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+              </button>
+            </div>
           </div>
 
-          <span class="flow__arrow" aria-hidden="true">
-            <svg viewBox="0 0 48 12"><line x1="0" y1="6" x2="38" y2="6"/><polyline points="32 1 38 6 32 11"/></svg>
-          </span>
+          <div class="req__stage">
+            <!-- Cliente: navegador -->
+            <div class="req__side">
+              <div class="req__box req__browser" aria-hidden="true">
+                <div class="req__browser-bar">
+                  <span class="dot dot--red"></span>
+                  <span class="dot dot--yellow"></span>
+                  <span class="dot dot--green"></span>
+                  <span class="req__urlbar">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                    localhost/ejemplo1.php
+                  </span>
+                </div>
+                <div class="req__browser-body">
+                  <div class="req__browser-wait">
+                    <span class="req__spinner"></span>
+                    <span>Esperando la respuesta…</span>
+                  </div>
+                  <div class="req__browser-result">
+                    <span class="req__result-tag">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                      HTML recibido
+                    </span>
+                    <span class="req__result-text">hola mundo</span>
+                  </div>
+                </div>
+              </div>
+              <div class="req__caption">
+                <span class="req__caption-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+                </span>
+                <span><strong>Navegador</strong><small>Cliente · pide la página y muestra el resultado</small></span>
+              </div>
+            </div>
 
-          <div class="flow__node">
-            <span class="flow__icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 6h.01M6 18h.01"/></svg>
-            </span>
-            <span class="flow__step">2</span>
-            <h3>Apache</h3>
-            <p>Recibe la petición y entrega el <code>.php</code> al intérprete.</p>
+            <!-- Carril de ida y vuelta -->
+            <div class="req__lane" aria-hidden="true">
+              <div class="req__track req__track--go">
+                <span class="req__wire"></span>
+                <span class="req__packet req__packet--req">GET /ejemplo1.php →</span>
+              </div>
+              <div class="req__track req__track--back">
+                <span class="req__wire"></span>
+                <span class="req__packet req__packet--res">← 200 OK · HTML</span>
+              </div>
+            </div>
+
+            <!-- Servidor local: XAMPP -->
+            <div class="req__side">
+              <div class="req__box req__server" aria-hidden="true">
+                <div class="req__server-head">
+                  <span class="req__xampp">XAMPP</span>
+                  <span>tu servidor local</span>
+                </div>
+                <div class="req__unit" data-req-unit="apache">
+                  <span class="req__unit-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 6h.01M6 18h.01"/></svg>
+                  </span>
+                  <span class="req__unit-text"><strong>Apache</strong><small>servidor web</small></span>
+                </div>
+                <span class="req__connector" aria-hidden="true">↓</span>
+                <div class="req__unit" data-req-unit="php">
+                  <span class="req__unit-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                  </span>
+                  <span class="req__unit-text"><strong>PHP 8</strong><small>intérprete · ejecuta el código</small></span>
+                </div>
+                <span class="req__connector" aria-hidden="true">↓</span>
+                <div class="req__unit" data-req-unit="html">
+                  <span class="req__unit-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M8 13h8M8 17h5"/></svg>
+                  </span>
+                  <span class="req__unit-text"><strong>HTML</strong><small>respuesta lista para enviar</small></span>
+                </div>
+                <div class="req__server-foot">
+                  <span class="req__chip req__chip--folder" data-req-unit="htdocs">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+                    htdocs/ejemplo1.php
+                  </span>
+                  <span class="req__chip req__chip--db" data-req-unit="db">MariaDB · opcional</span>
+                </div>
+              </div>
+              <div class="req__caption">
+                <span class="req__caption-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 6h.01M6 18h.01"/></svg>
+                </span>
+                <span><strong>Servidor local</strong><small>XAMPP · Apache + PHP + MariaDB en tu PC</small></span>
+              </div>
+            </div>
           </div>
 
-          <span class="flow__arrow" aria-hidden="true">
-            <svg viewBox="0 0 48 12"><line x1="0" y1="6" x2="38" y2="6"/><polyline points="32 1 38 6 32 11"/></svg>
-          </span>
-
-          <div class="flow__node flow__node--accent">
-            <span class="flow__icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/><circle cx="12" cy="12" r="3"/></svg>
-            </span>
-            <span class="flow__step">3</span>
-            <h3>Intérprete PHP</h3>
-            <p>Ejecuta el código y consulta la base de datos si hace falta.</p>
-          </div>
-
-          <span class="flow__arrow" aria-hidden="true">
-            <svg viewBox="0 0 48 12"><line x1="0" y1="6" x2="38" y2="6"/><polyline points="32 1 38 6 32 11"/></svg>
-          </span>
-
-          <div class="flow__node">
-            <span class="flow__icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M8 13h8M8 17h5"/></svg>
-            </span>
-            <span class="flow__step">4</span>
-            <h3>HTML</h3>
-            <p>El resultado vuelve al navegador.</p>
-          </div>
+          <ol class="req__steps" aria-label="Pasos de la petición">
+            <li class="req__step is-active" data-req-step="0">
+              <span class="req__step-num">1</span>
+              <h3>El navegador pide la página</h3>
+              <p>Al abrir <code>http://localhost/ejemplo1.php</code>, el navegador envía una
+              <strong>petición</strong> a <code>localhost</code>, que significa “esta misma computadora”.</p>
+            </li>
+            <li class="req__step" data-req-step="1">
+              <span class="req__step-num">2</span>
+              <h3>Apache recibe la petición</h3>
+              <p><strong>Apache</strong>, el servidor web de XAMPP, escucha la petición, busca el archivo en la
+              carpeta <code>htdocs</code> y como termina en <code>.php</code>, se lo pasa al intérprete.</p>
+            </li>
+            <li class="req__step" data-req-step="2">
+              <span class="req__step-num">3</span>
+              <h3>PHP ejecuta el código</h3>
+              <p>El <strong>intérprete de PHP</strong> de XAMPP ejecuta las instrucciones y, si el programa lo pide,
+              consulta la base de datos <strong>MariaDB</strong>. El resultado es <strong>HTML puro</strong>.</p>
+            </li>
+            <li class="req__step" data-req-step="3">
+              <span class="req__step-num">4</span>
+              <h3>La respuesta vuelve al navegador</h3>
+              <p>Apache envía el HTML de vuelta (<code>200 OK</code>) y el navegador lo muestra: por eso ves
+              <strong>hola mundo</strong> y nunca el código PHP.</p>
+            </li>
+          </ol>
         </div>
 
-        <div class="flow__db reveal">
-          <span class="flow__db-line" aria-hidden="true"></span>
-          <span class="flow__db-chip">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
-            Base de datos · MariaDB
-          </span>
+        <!-- Rol de XAMPP -->
+        <div class="xampp-role reveal">
+          <div class="xampp-role__head">
+            <span class="eyebrow">El rol de XAMPP</span>
+            <h3>XAMPP convierte tu computadora en un servidor local</h3>
+            <p>
+              Normalmente el navegador pide páginas a computadoras lejanas. Con XAMPP tu propia PC hace de
+              servidor: al iniciar <strong>Apache</strong> (y MariaDB si hace falta) desde su panel de control,
+              los archivos guardados en <code>C:\xampp\htdocs</code> se abren desde
+              <code>http://localhost/…</code>. Por eso <strong>localhost</strong> significa “esta computadora”.
+            </p>
+          </div>
+
+          <div class="cards-grid cards-grid--4 xampp-role__cards">
+            <article class="card">
+              <span class="card__icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 6h.01M6 18h.01"/></svg>
+              </span>
+              <h3>Apache</h3>
+              <p>El <strong>servidor web</strong>: recibe las peticiones del navegador, busca el archivo en <code>htdocs</code> y devuelve la respuesta.</p>
+              <span class="card__tag">Servidor web</span>
+            </article>
+            <article class="card">
+              <span class="card__icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              </span>
+              <h3>PHP 8</h3>
+              <p>El <strong>intérprete</strong>: ejecuta el código de los archivos <code>.php</code> y genera el HTML que recibe el navegador.</p>
+              <span class="card__tag">Intérprete</span>
+            </article>
+            <article class="card">
+              <span class="card__icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
+              </span>
+              <h3>MariaDB</h3>
+              <p>El <strong>gestor de base de datos</strong>: guarda y devuelve información cuando tu programa hace consultas.</p>
+              <span class="card__tag">Base de datos</span>
+            </article>
+            <article class="card">
+              <span class="card__icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+              </span>
+              <h3>htdocs</h3>
+              <p>La <strong>carpeta del servidor</strong>: todo archivo que guardás ahí es accesible desde <code>http://localhost/…</code>.</p>
+              <span class="card__tag">Carpeta pública</span>
+            </article>
+          </div>
         </div>
       </div>
     </section>
